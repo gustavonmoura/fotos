@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nosso Álbum — Galeria, Poemas &amp; Recordações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-heart" aria-hidden="true">❤</div>
+          <div>
+            <span class="eyebrow">Nosso Cantinho Especial</span>
+            <h1>Nosso Álbum de Recordações</h1>
+            <p class="subtitle">
+              Fotos que guardam histórias, poemas para ambos os corações e mensagens de bom dia inesquecíveis.
+            </p>
+          </div>
+        </div>
+
+        <div id="topbar-actions" class="topbar-actions hidden">
+          <span id="user-pill" class="user-pill">@casal</span>
+          <button id="btn-logout" class="btn-outline" type="button">Sair</button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- Tela de Login / Cadastro por Username + PIN de 4 dígitos (sem e-mail) -->
+      <section id="auth-screen" class="auth-wrapper">
+        <div class="card auth-card">
+          <div class="auth-tabs">
+            <button id="auth-tab-login" class="tab-btn active" type="button">Entrar</button>
+            <button id="auth-tab-signup" class="tab-btn" type="button">Criar Acesso</button>
+          </div>
+
+          <form id="form-login" class="stack-form">
+            <h2>Bem-vindos de volta</h2>
+            <p class="hint">Entre apenas com o username e a senha numérica de 4 dígitos (não precisa de e-mail).</p>
+            <label>
+              Username
+              <input
+                id="login-username"
+                type="text"
+                placeholder="ex: gustavo_e_maria"
+                minlength="3"
+                maxlength="24"
+                required
+                autocomplete="username"
+              />
+            </label>
+            <label>
+              Senha (4 dígitos)
+              <input
+                id="login-pin"
+                class="pin-input"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]{4}"
+                maxlength="4"
+                placeholder="••••"
+                required
+                autocomplete="current-password"
+              />
+            </label>
+            <button type="submit" class="btn-primary">Abrir Nosso Álbum</button>
+          </form>
+
+          <form id="form-signup" class="stack-form hidden">
+            <h2>Criar espaço do casal</h2>
+            <p class="hint">Escolha um username simples e uma senha secreta de exatamente 4 números.</p>
+            <label>
+              Nome do casal ou exibição
+              <input id="signup-nome" type="text" placeholder="Ex: Gustavo &amp; Amor" maxlength="40" required />
+            </label>
+            <label>
+              Username (sem espaços)
+              <input
+                id="signup-username"
+                type="text"
+                placeholder="ex: nossoamor"
+                minlength="3"
+                maxlength="24"
+                pattern="[a-zA-Z0-9._-]+"
+                required
+                autocomplete="username"
+              />
+            </label>
+            <label>
+              Criar senha (4 dígitos)
+              <input
+                id="signup-pin"
+                class="pin-input"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]{4}"
+                maxlength="4"
+                placeholder="••••"
+                required
+                autocomplete="new-password"
+              />
+            </label>
+            <button type="submit" class="btn-primary">Criar Nosso Espaço</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Conteúdo Principal -->
+      <div id="app-content" class="hidden">
+        <!-- Contador / Resumo rápido -->
+        <section class="stats-grid" aria-label="Resumo do álbum">
+          <article class="stat-card">
+            <span class="stat-label">Fotos Guardadas</span>
+            <strong id="stat-fotos" class="stat-value">0</strong>
+            <small>Memórias salvas</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Favoritas</span>
+            <strong id="stat-favoritas" class="stat-value accent">0</strong>
+            <small>Momentos inesquecíveis</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Poemas &amp; Frases</span>
+            <strong id="stat-poemas" class="stat-value">0</strong>
+            <small id="stat-poemas-meta">Inclui nossos textos</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Dias Juntos</span>
+            <strong id="stat-dias" class="stat-value accent">—</strong>
+            <button id="btn-set-start-date" class="link-btn" type="button">Definir data inicial</button>
+          </article>
+        </section>
+
+        <!-- Abas de Navegação -->
+        <nav class="tabs" aria-label="Seções do álbum">
+          <button class="tab-btn active" data-tab="galeria" type="button">📸 Galeria de Fotos</button>
+          <button class="tab-btn" data-tab="poemas" type="button">💌 Poemas &amp; Frases</button>
+          <button class="tab-btn" data-tab="bom-dia" type="button">☀️ Sugestões de Bom Dia</button>
+        </nav>
+
+        <main>
+          <!-- ABA: GALERIA DE FOTOS -->
+          <section id="tab-galeria" class="tab-panel active">
+            <div class="gallery-layout">
+              <aside class="card upload-card">
+                <h2>Adicionar Nova Recordação</h2>
+                <p class="hint">Escolha uma foto, conte o momento e guarde para sempre no álbum.</p>
+
+                <form id="form-foto" class="stack-form">
+                  <label class="file-dropzone" id="file-dropzone">
+                    <input id="foto-arquivo" type="file" accept="image/*" required />
+                    <span id="file-dropzone-text">Clique para escolher uma foto</span>
+                    <img id="foto-preview" class="upload-preview hidden" alt="Prévia da foto selecionada" />
+                  </label>
+
+                  <label>
+                    Título do momento
+                    <input id="foto-titulo" type="text" placeholder="Ex: Pôr do sol na praia" maxlength="80" required />
+                  </label>
+
+                  <div class="row-2">
+                    <label>
+                      Álbum
+                      <select id="foto-album">
+                        <option value="Encontros">Encontros</option>
+                        <option value="Viagens">Viagens</option>
+                        <option value="Datas Especiais">Datas Especiais</option>
+                        <option value="Dia a Dia">Dia a Dia</option>
+                        <option value="Família &amp; Amigos">Família &amp; Amigos</option>
+                      </select>
+                    </label>
+
+                    <label>
+                      Data do momento
+                      <input id="foto-data" type="date" required />
+                    </label>
+                  </div>
+
+                  <label>
+                    História / Legenda (opcional)
+                    <textarea id="foto-legenda" rows="3" placeholder="Escreva algo bonito sobre esse dia..."></textarea>
+                  </label>
+
+                  <button type="submit" class="btn-primary">Guardar na Galeria ❤</button>
+                </form>
+              </aside>
+
+              <div class="stack-col">
+                <div class="card filter-bar">
+                  <div class="chips-row" id="album-filters">
+                    <button class="chip-btn active" data-album="Todos" type="button">Todos</button>
+                    <button class="chip-btn" data-album="Favoritas" type="button">❤ Favoritas</button>
+                    <button class="chip-btn" data-album="Encontros" type="button">Encontros</button>
+                    <button class="chip-btn" data-album="Viagens" type="button">Viagens</button>
+                    <button class="chip-btn" data-album="Datas Especiais" type="button">Datas Especiais</button>
+                    <button class="chip-btn" data-album="Dia a Dia" type="button">Dia a Dia</button>
+                    <button class="chip-btn" data-album="Família &amp; Amigos" type="button">Família &amp; Amigos</button>
+                  </div>
+                  <input id="busca-foto" type="search" placeholder="Buscar por título ou legenda..." aria-label="Buscar fotos" />
+                </div>
+
+                <div id="galeria-grid" class="polaroid-grid">
+                  <p class="empty-state">Carregando recordações...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABA: POEMAS & FRASES -->
+          <section id="tab-poemas" class="tab-panel">
+            <div class="stack-col">
+              <div class="card filter-bar">
+                <div>
+                  <h2 style="margin-bottom:8px">Poemas &amp; Frases para Ambas as Partes</h2>
+                  <div class="chips-row" id="poema-destinatario-filters">
+                    <button class="chip-btn active" data-para="todos" type="button">Todos</button>
+                    <button class="chip-btn" data-para="ela" type="button">Para Ela</button>
+                    <button class="chip-btn" data-para="ele" type="button">Para Ele</button>
+                    <button class="chip-btn" data-para="nos" type="button">Para Nós Dois</button>
+                  </div>
+                </div>
+                <div class="chips-row" id="poema-tipo-filters">
+                  <button class="chip-btn active" data-tipo="todos" type="button">Poemas e Frases</button>
+                  <button class="chip-btn" data-tipo="poema" type="button">Só Poemas</button>
+                  <button class="chip-btn" data-tipo="frase" type="button">Só Frases</button>
+                  <button class="chip-btn" data-tipo="favoritos" type="button">❤ Favoritos</button>
+                  <button class="chip-btn" data-tipo="nossos" type="button">Escritos por Nós</button>
+                </div>
+              </div>
+
+              <div class="poemas-layout">
+                <aside class="card">
+                  <h2>Escrever Nosso Poema / Frase</h2>
+                  <p class="hint">Guarde uma declaração própria para ler sempre que quiser.</p>
+                  <form id="form-poema" class="stack-form">
+                    <div class="row-2">
+                      <label>
+                        Tipo
+                        <select id="poema-tipo">
+                          <option value="frase">Frase</option>
+                          <option value="poema">Poema</option>
+                        </select>
+                      </label>
+                      <label>
+                        Para quem
+                        <select id="poema-para">
+                          <option value="ela">Para Ela</option>
+                          <option value="ele">Para Ele</option>
+                          <option value="nos">Para Nós Dois</option>
+                        </select>
+                      </label>
+                    </div>
+                    <label>
+                      Título (opcional)
+                      <input id="poema-titulo" type="text" placeholder="Ex: Nossa música" maxlength="80" />
+                    </label>
+                    <label>
+                      Mensagem
+                      <textarea id="poema-texto" rows="5" placeholder="Escreva aqui o seu poema ou frase romântica..." required></textarea>
+                    </label>
+                    <button type="submit" class="btn-primary">Salvar Declaração</button>
+                  </form>
+                </aside>
+
+                <div id="poemas-grid" class="poemas-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABA: SUGESTÕES DE BOM DIA -->
+          <section id="tab-bom-dia" class="tab-panel">
+            <div class="stack-col">
+              <div class="card hero-bom-dia">
+                <span class="eyebrow">Sugestão Especial de Hoje</span>
+                <p id="bom-dia-destaque" class="bom-dia-quote">Carregando...</p>
+                <div class="bom-dia-meta">
+                  <span id="bom-dia-destaque-estilo" class="badge">Poético</span>
+                  <span id="bom-dia-destaque-para" class="badge badge-soft">Para ambos</span>
+                </div>
+                <div class="hero-actions">
+                  <button id="btn-sortear-bom-dia" class="btn-primary" type="button">✨ Sortear outro Bom Dia</button>
+                  <button id="btn-copiar-bom-dia" class="btn-secondary" type="button">📋 Copiar mensagem</button>
+                  <a id="btn-whats-bom-dia" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">💬 Enviar no WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="card filter-bar">
+                <div>
+                  <span class="picker-label">Estilo da mensagem</span>
+                  <div class="chips-row" id="bom-dia-estilo-filters">
+                    <button class="chip-btn active" data-estilo="Todos" type="button">Todos</button>
+                    <button class="chip-btn" data-estilo="Poético" type="button">Poético</button>
+                    <button class="chip-btn" data-estilo="Divertido &amp; Leve" type="button">Divertido &amp; Leve</button>
+                    <button class="chip-btn" data-estilo="Apaixonado" type="button">Apaixonado</button>
+                    <button class="chip-btn" data-estilo="Saudade" type="button">Saudade</button>
+                    <button class="chip-btn" data-estilo="Carinhoso" type="button">Carinhoso</button>
+                    <button class="chip-btn" data-estilo="Curto &amp; Direto" type="button">Curto &amp; Direto</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="picker-label">Para quem</span>
+                  <div class="chips-row" id="bom-dia-para-filters">
+                    <button class="chip-btn active" data-bpara="todos" type="button">Todos</button>
+                    <button class="chip-btn" data-bpara="ela" type="button">Para Ela</button>
+                    <button class="chip-btn" data-bpara="ele" type="button">Para Ele</button>
+                    <button class="chip-btn" data-bpara="qualquer" type="button">Neutro / Ambos</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bom-dia-grid" class="bom-dia-grid"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal / Lightbox de visualização de foto -->
+    <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-photo-title">
+      <div class="card lightbox-card">
+        <button id="btn-close-modal" class="modal-close" type="button" aria-label="Fechar">×</button>
+        <div class="lightbox-image-wrap">
+          <img id="modal-photo-img" src="" alt="" />
+        </div>
+        <div class="lightbox-body">
+          <div class="lightbox-header">
+            <div>
+              <h2 id="modal-photo-title">Título</h2>
+              <p id="modal-photo-meta" class="hint" style="margin:2px 0 0"></p>
+            </div>
+            <div class="lightbox-actions">
+              <button id="btn-modal-fav" class="btn-secondary" type="button">♡ Favoritar</button>
+              <button id="btn-modal-delete" class="btn-danger-outline" type="button">Excluir</button>
+            </div>
+          </div>
+          <p id="modal-photo-legenda" class="lightbox-caption"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
